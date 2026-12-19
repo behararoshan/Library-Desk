@@ -3,6 +3,8 @@ from app import models
 from app.database import engine, Base
 from fastapi import FastAPI
 
+from app.routers import books,auth
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(engine)  # create any missing tables at startup
@@ -11,6 +13,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="LibraryDesk", version="1.0.0", lifespan=lifespan)
 
+app.include_router(books.router)
+app.include_router(auth.router)
 
 @app.get("/health")
 def health():
