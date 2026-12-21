@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraryDesk · Sign up</title>
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LibraryDesk</a>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <div class="auth-wrap">
+      <section class="panel auth-panel">
+        <h1>Create an account</h1>
+        <p class="auth-subtitle">Join LibraryDesk as a member to borrow books.</p>
+        <div id="message" class="message"></div>
+        <form id="signup-form" class="stack">
+          <div class="field">
+            <label for="signup-name">Full name</label>
+            <input id="signup-name" name="name" placeholder="Your name" minlength="2" maxlength="80" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="signup-email">Email</label>
+            <input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="signup-password">Password</label>
+            <input id="signup-password" name="password" type="password" placeholder="8+ characters" minlength="8" maxlength="128" autocomplete="new-password" required>
+          </div>
+          <button type="submit">Sign up</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="/login.html">Login</a></p>
+      </section>
+    </div>
+  </main>
+  <script src="/js/app.js?v=3"></script>
+  <script src="/js/signup.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraryDesk · Books</title>
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LibraryDesk</a>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <div class="page-head">
+      <h1>Books</h1>
+      <span id="book-count" class="muted"></span>
+    </div>
+    <div id="message" class="message"></div>
+
+    <section id="add-book" class="panel" hidden>
+      <h2>Add a book (librarian)</h2>
+      <form id="add-form" class="row" style="margin-bottom: 0;">
+        <input name="title" placeholder="Title" maxlength="200" required>
+        <input name="author" placeholder="Author" maxlength="120" required>
+        <input name="isbn" placeholder="ISBN (10-13 characters)" minlength="10" maxlength="13" required>
+        <input name="copies" type="number" min="1" max="100" value="1" required>
+        <button type="submit">Add book</button>
+      </form>
+    </section>
+
+    <form id="search-form" class="row">
+      <input id="q" placeholder="Search by title">
+      <input id="author" placeholder="Filter by author">
+      <label><input id="available" type="checkbox"> Available only</label>
+      <button type="submit">Search</button>
+      <button type="button" id="clear-search" class="secondary">Clear</button>
+    </form>
+
+    <div id="book-list" class="grid"></div>
+  </main>
+
+  <dialog id="edit-dialog">
+    <h2>Edit book</h2>
+    <p class="muted" style="margin-top: -6px;">Update title or author for this catalog entry.</p>
+    <form id="edit-form" class="stack">
+      <input type="hidden" name="id" id="edit-id">
+      <div class="field">
+        <label for="edit-title">Title</label>
+        <input id="edit-title" name="title" maxlength="200" required>
+      </div>
+      <div class="field">
+        <label for="edit-author">Author</label>
+        <input id="edit-author" name="author" maxlength="120" required>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="edit-cancel" class="secondary">Cancel</button>
+        <button type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/app.js?v=3"></script>
+  <script src="/js/books.js?v=3"></script>
+</body>
+</html>

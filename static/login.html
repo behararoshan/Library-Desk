@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LibraryDesk · Login</title>
+  <link rel="stylesheet" href="/css/style.css?v=3">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">LibraryDesk</a>
+    <nav id="nav"></nav>
+  </header>
+  <main>
+    <div class="auth-wrap">
+      <section class="panel auth-panel">
+        <h1>Login</h1>
+        <p class="auth-subtitle">Sign in to borrow books and manage your loans.</p>
+        <div id="message" class="message"></div>
+        <form id="login-form" class="stack">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+          <button type="submit">Login</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="/signup.html">Create an account</a></p>
+      </section>
+    </div>
+  </main>
+  <script src="/js/app.js?v=3"></script>
+  <script src="/js/login.js?v=3"></script>
+</body>
+</html>
