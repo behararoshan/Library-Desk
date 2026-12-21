@@ -1,6 +1,7 @@
 import logging
 from fastapi import FastAPI
 from app.routers import auth, books, loan
+from fastapi.staticfiles import StaticFiles
 
 logging.basicConfig(level=logging.INFO)
 
