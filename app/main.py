@@ -1,20 +1,14 @@
-from contextlib import asynccontextmanager
-from app import models
-from app.database import engine, Base
+import logging
 from fastapi import FastAPI
+from app.routers import auth, books, loan
 
-from app.routers import books,auth
+logging.basicConfig(level=logging.INFO)
 
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    Base.metadata.create_all(engine)  # create any missing tables at startup
-    yield
+app = FastAPI(title="LibraryDesk", version="1.0.0")
 
-
-app = FastAPI(title="LibraryDesk", version="1.0.0", lifespan=lifespan)
-
-app.include_router(books.router)
 app.include_router(auth.router)
+app.include_router(books.router)
+app.include_router(loan.router)
 
 @app.get("/health")
 def health():

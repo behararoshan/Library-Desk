@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.168.1",
     "psycopg[binary]>=3.3.10",
     "pwdlib[argon2]>=0.4.2",
@@ -22,3 +23,9 @@ library-desk = "library_desk:main"
 [build-system]
 requires = ["uv_build>=0.13.16,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
